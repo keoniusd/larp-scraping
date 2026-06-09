@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>hook.intel</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+  <!-- ── Header ─────────────────────────────────────────────────────────── -->
+  <header class="app-header">
+    <div class="header-logo">hook<span>.</span>intel</div>
+    <div class="header-meta">
+      <span class="last-refresh-text" id="last-refresh-text">—</span>
+      <span class="stale-badge" id="stale-badge" style="display:none">stale</span>
+      <button class="btn btn-ghost" id="btn-refresh">↻ refresh</button>
+      <button class="btn btn-ghost btn-icon" id="btn-settings" title="Settings (s)">⚙</button>
+    </div>
+  </header>
+
+  <!-- ── Main ───────────────────────────────────────────────────────────── -->
+  <main class="app-main">
+
+    <!-- Videos panel -->
+    <section class="videos-panel">
+      <div class="panel-header">
+        <div class="panel-title">
+          velocity feed
+          <span class="video-count" id="video-count"></span>
+        </div>
+        <div class="sort-controls">
+          <button class="sort-btn active" data-sort="velocity">velocity</button>
+          <button class="sort-btn" data-sort="views">total views</button>
+        </div>
+      </div>
+      <div class="video-list" id="video-list">
+        <div class="loading-state">loading…</div>
+      </div>
+    </section>
+
+    <!-- Sounds panel -->
+    <aside class="sounds-panel">
+      <div class="panel-header">
+        <div class="panel-title">trending sounds</div>
+      </div>
+      <div class="sounds-list" id="sounds-list">
+        <div class="empty-sounds">refresh to see sounds</div>
+      </div>
+    </aside>
+
+  </main>
+
+  <!-- ── Settings modal ─────────────────────────────────────────────────── -->
+  <div class="modal-overlay" id="settings-overlay">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>configure</h2>
+        <button class="btn btn-ghost btn-icon" id="btn-close-settings">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label>apify api key</label>
+          <input type="password" id="apify-key" autocomplete="off" spellcheck="false">
+        </div>
+        <div class="form-group">
+          <label>anthropic api key</label>
+          <input type="password" id="anthropic-key" autocomplete="off" spellcheck="false">
+        </div>
+        <div class="form-group">
+          <label>tiktok creators to monitor</label>
+          <textarea id="usernames" rows="5" placeholder="alexhormozi&#10;garyvee&#10;the.finance.guy" spellcheck="false"></textarea>
+          <span class="hint">one username per line, no @</span>
+        </div>
+        <div class="form-group">
+          <label>hashtags to monitor</label>
+          <textarea id="hashtags" rows="4" placeholder="entrepreneurship&#10;luxurylifestyle&#10;facelessmarketing" spellcheck="false"></textarea>
+          <span class="hint">one per line, no #</span>
+        </div>
+        <div class="form-actions">
+          <button class="btn btn-primary" id="btn-save-settings">save &amp; close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Remix panel ─────────────────────────────────────────────────────── -->
+  <div class="remix-overlay" id="remix-overlay"></div>
+  <div class="remix-panel" id="remix-panel">
+    <div class="remix-header">
+      <span class="remix-title">hook remixer</span>
+      <button class="btn btn-ghost btn-icon" id="btn-close-remix">×</button>
+    </div>
+    <div class="remix-original" id="remix-original"></div>
+    <div class="remix-content" id="remix-content">
+      <div class="remix-loading">generating…</div>
+    </div>
+  </div>
+
+  <!-- ── Toast container ─────────────────────────────────────────────────── -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- ── Keyboard hint ───────────────────────────────────────────────────── -->
+  <div class="kbd-hint">r = refresh · s = settings · esc = close</div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
